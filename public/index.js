@@ -6,7 +6,9 @@ const socket = io();
 
 socket.on("server-message", (data) => {
   const p = document.createElement("p");
-  p.innerText = `${data.clientId} - ${data.data}`;
+
+  const label = data.clientId == socket.id ? "Self" : data.clientId;
+  p.innerText = `${label} - ${data.data}`;
   allMessages.appendChild(p);
 });
 
